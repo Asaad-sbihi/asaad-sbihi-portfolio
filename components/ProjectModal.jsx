@@ -140,6 +140,21 @@ export default function ProjectModal({ project, onClose }) {
             <h2>{study.title}</h2>
             <p className="pmodal__intro">{study.intro}</p>
             {study.role && <p className="pmodal__role">{study.role}</p>}
+            {(study.url || shown?.url) && (
+              <div className="pmodal__actions">
+                <a
+                  className="btn"
+                  href={study.url || shown.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit live site
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17L17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            )}
 
             {study.sections?.map((sec, i) => (
               <section className="pmodal__sec" key={i}>
@@ -216,8 +231,11 @@ export default function ProjectModal({ project, onClose }) {
             {study.gallery?.length > 0 && (
               <div className="pmodal__gallery">
                 {study.gallery.map((item, i) => (
-                  <figure className="pmodal__item" key={i}>
-                    <div className="pmodal__frame">
+                  <figure
+                    className={`pmodal__item${item.wide ? " pmodal__item--wide" : ""}`}
+                    key={i}
+                  >
+                    <div className={`pmodal__frame${item.natural ? " pmodal__frame--natural" : ""}`}>
                       {item.src && !brokenImgs[i] ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
