@@ -7,7 +7,7 @@ export default function Trust() {
       <div className="wrap trust__grid">
         <Reveal className="circle">
           <b>100%</b>
-          <span>Hand-coded. No page builders, no bloated templates.</span>
+          <span>Responsive builds, tested on desktop and mobile.</span>
         </Reveal>
 
         <Reveal className="trustcard" delay={120}>

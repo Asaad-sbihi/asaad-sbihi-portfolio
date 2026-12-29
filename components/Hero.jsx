@@ -137,8 +137,8 @@ export default function Hero() {
 
           <div className="gcard gcard--stat">
             <div>
-              <p className="gcard__label">Since 2024</p>
-              <p className="gcard__big">3 yrs</p>
+              <p className="gcard__label">Experience</p>
+              <p className="gcard__big">Since 2024</p>
               <p className="gcard__text">designing and shipping across disciplines</p>
             </div>
             <div className="dots" aria-hidden="true">
