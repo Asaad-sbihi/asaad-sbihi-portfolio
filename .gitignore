@@ -11,3 +11,9 @@ out
 # raw / oversized source media — commit compressed web versions only
 public/**/IMG_*.mp4
 public/**/*.mov
+
+# fichiers personnels, a ne pas publier
+sauvegarde-avant-fr-en.zip
+resume-ancien.pdf
+voir-mon-site.bat
+public/Asaad_Sbihi_CV.pdf

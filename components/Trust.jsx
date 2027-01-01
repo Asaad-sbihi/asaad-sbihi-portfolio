@@ -1,30 +1,30 @@
+"use client";
+
 import Reveal from "@/components/Reveal";
-import { FEATURES } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
 
 export default function Trust() {
+  const { c, ui } = useLang();
+
   return (
     <section className="trust">
       <div className="wrap trust__grid">
         <Reveal className="circle">
           <b>100%</b>
-          <span>Responsive builds, tested on desktop and mobile.</span>
+          <span>{ui.trustCircle}</span>
         </Reveal>
 
         <Reveal className="trustcard" delay={120}>
           <div className="trustcard__no">#01</div>
           <div>
-            <h3>Built to be used, not just looked at</h3>
-            <p>
-              Every build ships <b>responsive</b>, <b>accessible</b> and <b>measured</b> — tested on
-              desktop and mobile, tuned for SEO, and tracked in Google Analytics so decisions come
-              from traffic and conversion data instead of guesswork.
-            </p>
+            <h3>{ui.trustTitle}</h3>
+            <p>{ui.trustBody}</p>
           </div>
         </Reveal>
       </div>
 
       <div className="wrap trust__row">
-        {FEATURES.map((f, i) => (
+        {c.FEATURES.map((f, i) => (
           <Reveal as="article" className="feature" delay={i * 110} key={f.no}>
             <div className="feature__no">{f.no}</div>
             <h3>{f.title}</h3>

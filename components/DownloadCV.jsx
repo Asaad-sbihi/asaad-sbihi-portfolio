@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SITE } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
 
 /**
  * Real anchor with a download attribute, so right-click, middle-click
@@ -10,6 +10,8 @@ import { SITE } from "@/lib/content";
  * which looks like success and isn't. Falls back to a toast, not alert().
  */
 export default function DownloadCV({ className = "btn btn--light" }) {
+  const { c, ui } = useLang();
+  const { SITE } = c;
   const [toast, setToast] = useState(null); // { message, tone }
   const timer = useRef(null);
 
@@ -31,7 +33,7 @@ export default function DownloadCV({ className = "btn btn--light" }) {
       // A dev server or SPA host can answer 200 with an HTML fallback,
       // so check the content type as well as the status.
       if (!res.ok || !type.includes("pdf")) {
-        notify(`The CV isn't uploaded yet — drop your PDF at public${SITE.resume}.`);
+        notify(ui.cvMissing);
         return;
       }
 
@@ -41,9 +43,9 @@ export default function DownloadCV({ className = "btn btn--light" }) {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      notify("Downloading your CV…", "ok");
+      notify(ui.cvLoading, "ok");
     } catch {
-      notify(`Couldn't reach the file. Email me at ${SITE.email} and I'll send it over.`);
+      notify(`${ui.cvError} ${SITE.email}`);
     }
   };
 
@@ -55,7 +57,7 @@ export default function DownloadCV({ className = "btn btn--light" }) {
         download={SITE.resumeFilename}
         onClick={handleClick}
       >
-        Download CV
+        {ui.downloadCV}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 4v12M7 12l5 5 5-5M5 20h14" />
         </svg>

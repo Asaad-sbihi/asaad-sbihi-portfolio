@@ -3,11 +3,14 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import useReducedMotion from "@/hooks/useReducedMotion";
-import { SLIDES } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
 
 const SWAP_MS = 320;
 
 export default function Focus() {
+  const { c, ui } = useLang();
+  const { SLIDES } = c;
+  const count = SLIDES.length;
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [swapping, setSwapping] = useState(false);
@@ -17,10 +20,10 @@ export default function Focus() {
     if (manual) setAuto(false);
     setSwapping(true);
     setTimeout(() => {
-      setIndex((next + SLIDES.length) % SLIDES.length);
+      setIndex((next + count) % count);
       setSwapping(false);
     }, SWAP_MS);
-  }, []);
+  }, [count]);
 
   // Autoplay, paused after any manual interaction.
   useEffect(() => {
@@ -53,7 +56,7 @@ export default function Focus() {
           <Image
             className={`focus__portrait${slide.code ? "" : " on"}`}
             src="/avatar.jpg"
-            alt="Portrait of Asaad Sbihi"
+            alt={ui.portrait}
             width={256}
             height={256}
             priority
@@ -78,18 +81,18 @@ export default function Focus() {
         </div>
 
         <div className="focus__nav">
-          <button className="arrow arrow--prev" onClick={() => go(index - 1, true)} aria-label="Previous">
+          <button className="arrow arrow--prev" onClick={() => go(index - 1, true)} aria-label={ui.previous}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 5l-7 7 7 7" />
             </svg>
           </button>
-          <button className="arrow arrow--next" onClick={() => go(index + 1, true)} aria-label="Next">
+          <button className="arrow arrow--next" onClick={() => go(index + 1, true)} aria-label={ui.next}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 5l7 7-7 7" />
             </svg>
           </button>
 
-          <div className="focus__dots" role="tablist" aria-label="Profile">
+          <div className="focus__dots" role="tablist" aria-label={ui.profile}>
             {SLIDES.map((s, i) => (
               <button
                 key={s.ghost}

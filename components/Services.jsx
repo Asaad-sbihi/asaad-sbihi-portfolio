@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Reveal from "@/components/Reveal";
 import { useModal } from "@/context/ModalContext";
-import { LAYERS } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
 
 export default function Services() {
+  const { c, ui } = useLang();
   const { openModal } = useModal();
   const railRef = useRef(null);
   const drag = useRef({ active: false, startX: 0, startLeft: 0 });
@@ -85,16 +86,13 @@ export default function Services() {
               </svg>
             </div>
             <h2>
-              Take a tour
+              {ui.stackTitle[0]}
               <br />
-              of the stack
+              {ui.stackTitle[1]}
             </h2>
-            <p>
-              Five layers, one delivery: design, marketing, and motion — with the front and back
-              end that ship them. Drag or use the arrows to see what I actually work with.
-            </p>
+            <p>{ui.stackBody}</p>
             <button className="btn" onClick={() => openModal("brief")}>
-              Start a project
+              {ui.startProject}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -107,7 +105,7 @@ export default function Services() {
                 className="arrow arrow--prev arrow--sm"
                 onClick={() => slide(-1)}
                 disabled={atStart}
-                aria-label="Previous stack layer"
+                aria-label={ui.prevLayer}
                 aria-controls="stack-rail"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -118,7 +116,7 @@ export default function Services() {
                 className="arrow arrow--next arrow--sm"
                 onClick={() => slide(1)}
                 disabled={atEnd}
-                aria-label="Next stack layer"
+                aria-label={ui.nextLayer}
                 aria-controls="stack-rail"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -132,7 +130,7 @@ export default function Services() {
               className={`rail${dragging ? " dragging" : ""}`}
               ref={railRef}
               role="group"
-              aria-label="Stack layers, scrollable"
+              aria-label={ui.stackRail}
               tabIndex={0}
               onScroll={syncArrows}
               onKeyDown={onKeyDown}
@@ -142,8 +140,8 @@ export default function Services() {
               onPointerCancel={endDrag}
               onPointerLeave={endDrag}
             >
-              {LAYERS.map((layer, i) => (
-                <article className={`railcard railcard--${i + 1}`} key={layer.title}>
+              {c.LAYERS.map((layer, i) => (
+                <article className={`railcard railcard--${i + 1}`} key={layer.num}>
                   <span className="railcard__num">{layer.num}</span>
                   <div className="railcard__info">
                     <b>{layer.title}</b>

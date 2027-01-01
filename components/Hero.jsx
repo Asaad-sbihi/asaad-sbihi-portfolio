@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import useSmoothScroll from "@/hooks/useSmoothScroll";
 import useReducedMotion from "@/hooks/useReducedMotion";
-import { HERO } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
 
 export default function Hero() {
+  const { c, ui } = useLang();
+  const { HERO } = c;
   const scrollTo = useSmoothScroll();
   const reduced = useReducedMotion();
   const [typed, setTyped] = useState("");
@@ -43,7 +45,7 @@ export default function Hero() {
 
     timer = setTimeout(tick, 400);
     return () => clearTimeout(timer);
-  }, [reduced]);
+  }, [reduced, HERO]);
 
   // Court parallax on scroll.
   useEffect(() => {
@@ -104,14 +106,14 @@ export default function Hero() {
         </div>
         <code>
           <span className="k">const</span> asaad = {"{"}
-          {"\n  role: "}<span className="s">&quot;Visual Creator × Developer&quot;</span>,
+          {"\n  role: "}<span className="s">&quot;{HERO.codeRole}&quot;</span>,
           {"\n  craft: ["}
-          <span className="s">&quot;Branding&quot;</span>{", "}
-          <span className="s">&quot;Motion&quot;</span>{", "}
-          <span className="s">&quot;Print&quot;</span>,
+          <span className="s">&quot;Web&quot;</span>{", "}
+          <span className="s">&quot;Data&quot;</span>{", "}
+          <span className="s">&quot;Branding&quot;</span>,
           {"\n          "}
-          <span className="s">&quot;Web&quot;</span>{"],"}
-          {"\n  tools: "}<span className="s">&quot;Ae · Pr · Ai · Figma · Next&quot;</span>,
+          <span className="s">&quot;Motion&quot;</span>{"],"}
+          {"\n  tools: "}<span className="s">&quot;Power BI · Next · Figma · Ae&quot;</span>,
           {"\n  shipping: "}<span className="s">{typed}</span>
           <span className="caret" />
           {"\n}"}
@@ -129,17 +131,17 @@ export default function Hero() {
           <a className="gcard" href="#projects" onClick={(e) => scrollTo(e, "#projects")}>
             <div className="gcard__thumb">&lt;/&gt;</div>
             <div>
-              <p className="gcard__label">Selected work</p>
-              <p className="gcard__text">Brand, motion and product — shipped end to end.</p>
-              <span className="gcard__link">See projects →</span>
+              <p className="gcard__label">{ui.heroWork}</p>
+              <p className="gcard__text">{ui.heroWorkText}</p>
+              <span className="gcard__link">{ui.heroWorkLink}</span>
             </div>
           </a>
 
           <div className="gcard gcard--stat">
             <div>
-              <p className="gcard__label">Experience</p>
-              <p className="gcard__big">Since 2024</p>
-              <p className="gcard__text">designing and shipping across disciplines</p>
+              <p className="gcard__label">{ui.heroExp}</p>
+              <p className="gcard__big">{ui.heroSince}</p>
+              <p className="gcard__text">{ui.heroSinceText}</p>
             </div>
             <div className="dots" aria-hidden="true">
               <i /><i /><i />

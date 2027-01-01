@@ -1,4 +1,5 @@
 import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
+import { LangProvider } from "@/context/LangContext";
 import { ModalProvider } from "@/context/ModalContext";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { SITE } from "@/lib/content";
@@ -25,22 +26,22 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const TITLE = `${SITE.name} — ${SITE.role}`;
+const TITLE = `${SITE.name} — ${SITE.role.fr}`;
 
 export const metadata = {
   metadataBase: new URL("https://asaadsbihi.com"), // change to your real domain
   title: TITLE,
-  description: SITE.tagline,
+  description: SITE.tagline.fr,
   openGraph: {
     title: TITLE,
-    description: SITE.tagline,
+    description: SITE.tagline.fr,
     type: "website",
     locale: "fr_FR",
   },
   twitter: {
     card: "summary",
     title: TITLE,
-    description: SITE.tagline,
+    description: SITE.tagline.fr,
   },
 };
 
@@ -50,10 +51,12 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable} ${mono.variable}`}>
+    <html lang="fr" className={`${archivo.variable} ${inter.variable} ${mono.variable}`}>
       <body>
-        <ModalProvider>{children}</ModalProvider>
-        <WhatsAppButton />
+        <LangProvider>
+          <ModalProvider>{children}</ModalProvider>
+          <WhatsAppButton />
+        </LangProvider>
       </body>
     </html>
   );

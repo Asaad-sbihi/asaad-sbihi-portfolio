@@ -2,18 +2,20 @@
 
 import DownloadCV from "@/components/DownloadCV";
 import { useModal } from "@/context/ModalContext";
-import { SITE } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
 
 export default function Contact() {
+  const { c, ui } = useLang();
+  const { SITE } = c;
   const { openModal } = useModal();
 
   return (
     <section className="contact" id="contact">
       <div className="contact__inner">
         <h2>
-          Let&apos;s
+          {ui.contactTitle[0]}
           <br />
-          talk
+          {ui.contactTitle[1]}
         </h2>
 
         <div className="contact__rows">
@@ -22,7 +24,7 @@ export default function Contact() {
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </div>
           <div>
-            <span>Phone</span>
+            <span>{ui.phone}</span>
             <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
           </div>
           <div>
@@ -32,14 +34,14 @@ export default function Contact() {
             </a>
           </div>
           <div>
-            <span>Based in</span>
+            <span>{ui.basedIn}</span>
             <p>{SITE.location}</p>
           </div>
         </div>
 
         <div className="contact__cta">
           <button className="btn btn--light" onClick={() => openModal("brief")}>
-            Send a brief
+            {ui.sendBrief}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>

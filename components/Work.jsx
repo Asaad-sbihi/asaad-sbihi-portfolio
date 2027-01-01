@@ -4,9 +4,12 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import ProjectModal from "@/components/ProjectModal";
 import Reveal from "@/components/Reveal";
-import { FILTERS, PROJECTS } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
 
 export default function Work() {
+  const { c, ui } = useLang();
+  const { FILTERS, PROJECTS, TAG_LABELS } = c;
+
   // `filter` holds a tag value ("All" | "Développement" | "Design" | "Media" | "Ads")
   const [filter, setFilter] = useState("All");
 
@@ -15,21 +18,19 @@ export default function Work() {
 
   const visible = useMemo(
     () => PROJECTS.filter((p) => filter === "All" || p.tags.includes(filter)),
-    [filter]
+    [filter, PROJECTS]
   );
-
-  const activeLabel = FILTERS.find((f) => f.tag === filter)?.label ?? filter;
 
   return (
     <section className="work" id="projects">
       <div className="wrap">
         <Reveal className="work__head">
           <h2>
-            Selected
+            {ui.workTitle[0]}
             <br />
-            work
+            {ui.workTitle[1]}
           </h2>
-          <div className="filters" role="group" aria-label="Filter projects">
+          <div className="filters" role="group" aria-label={ui.filterProjects}>
             {FILTERS.map((f) => (
               <button
                 key={f.tag}
@@ -46,7 +47,7 @@ export default function Work() {
         <div className="grid">
           {visible.length === 0 && (
             <article className="project project--empty">
-              <p>No projects tagged “{activeLabel}” yet.</p>
+              <p>{ui.noProjects}</p>
             </article>
           )}
 
@@ -66,7 +67,7 @@ export default function Work() {
                 as={Tag}
                 className="project"
                 delay={i * 70}
-                key={`${filter}-${p.title}`}
+                key={`${filter}-${p.id}`}
                 {...interactiveProps}
               >
                 <div className={`project__vis${p.logo ? " project__vis--logo" : ""}`}>
@@ -88,12 +89,12 @@ export default function Work() {
                   <p>{p.desc}</p>
                   <div className="tags">
                     {p.tags.map((t) => (
-                      <span key={t}>{t}</span>
+                      <span key={t}>{TAG_LABELS[t] ?? t}</span>
                     ))}
                   </div>
                   {(p.url || hasCase) && (
                     <span className="project__go">
-                      {hasCase ? "View details" : "View project"}
+                      {hasCase ? ui.viewDetails : ui.viewProject}
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                         {hasCase ? (
                           <path d="M5 12h14M13 6l6 6-6 6" />

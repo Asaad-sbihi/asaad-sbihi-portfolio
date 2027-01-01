@@ -2,9 +2,10 @@
 
 import Reveal from "@/components/Reveal";
 import useReveal from "@/hooks/useReveal";
-import { EDUCATION, JOBS, LANGUAGES } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
 
 export default function Path() {
+  const { c, ui } = useLang();
   const [sideRef, sideVisible] = useReveal();
 
   return (
@@ -12,11 +13,11 @@ export default function Path() {
       <div className="wrap path__grid">
         <Reveal>
           <h2>
-            Where I&apos;ve
+            {ui.pathTitle[0]}
             <br />
-            been building
+            {ui.pathTitle[1]}
           </h2>
-          {JOBS.map((job) => (
+          {c.JOBS.map((job) => (
             <div className="job" key={job.title}>
               <div className="job__when">{job.when}</div>
               <div>
@@ -33,9 +34,9 @@ export default function Path() {
           className={`side reveal${sideVisible ? " in" : ""}`}
           style={{ "--d": "140ms" }}
         >
-          <h3>Education</h3>
+          <h3>{ui.education}</h3>
           <ul>
-            {EDUCATION.map((e) => (
+            {c.EDUCATION.map((e) => (
               <li key={e.title}>
                 <b>{e.title}</b>
                 <span>{e.when}</span>
@@ -43,15 +44,12 @@ export default function Path() {
             ))}
           </ul>
 
-          <h3>Languages</h3>
+          <h3>{ui.languages}</h3>
           <ul>
-            {LANGUAGES.map((l) => (
+            {c.LANGUAGES.map((l) => (
               <li key={l.title}>
                 <b>{l.title}</b>
                 <span>{l.when}</span>
-                <div className="bar">
-                  <i style={{ width: sideVisible ? l.level : 0 }} />
-                </div>
               </li>
             ))}
           </ul>

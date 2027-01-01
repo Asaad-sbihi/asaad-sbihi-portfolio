@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { useModal } from "@/context/ModalContext";
 import useSmoothScroll from "@/hooks/useSmoothScroll";
-import { MENU, NAV } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
+import LangSwitch from "@/components/LangSwitch";
 
 export default function Header() {
+  const { c, ui } = useLang();
   const { openModal } = useModal();
   const scrollTo = useSmoothScroll();
   const [stuck, setStuck] = useState(false);
@@ -33,7 +35,7 @@ export default function Header() {
     <>
       <header className={`topbar${stuck ? " is-stuck" : ""}`}>
         <nav className="topbar__group topbar__group--left">
-          {NAV.map((item) => (
+          {c.NAV.map((item) => (
             <a
               key={item.href}
               className="navlink"
@@ -50,7 +52,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <a className="brand" href="#top" onClick={(e) => handleNav(e, "#top")} aria-label="Asaad Sbihi, home">
+        <a className="brand" href="#top" onClick={(e) => handleNav(e, "#top")} aria-label={ui.home}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M9 4 3 12l6 8M15 4l6 8-6 8" />
           </svg>
@@ -58,11 +60,12 @@ export default function Header() {
         </a>
 
         <div className="topbar__group topbar__group--right">
-          <button className="talk" onClick={() => openModal("other")}>Let&apos;s talk</button>
+          <LangSwitch />
+          <button className="talk" onClick={() => openModal("other")}>{ui.talk}</button>
           <button
             className="burger"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? ui.closeMenu : ui.openMenu}
             aria-expanded={menuOpen}
           >
             <span />
@@ -71,13 +74,13 @@ export default function Header() {
         </div>
       </header>
 
-      <nav className="menu" aria-label="Main" aria-hidden={!menuOpen}>
-        {MENU.map((item) => (
+      <nav className="menu" aria-label={ui.mainNav} aria-hidden={!menuOpen}>
+        {c.MENU.map((item) => (
           <a key={item.href} href={item.href} onClick={(e) => handleNav(e, item.href)}>
             {item.label}
           </a>
         ))}
-        <p>Casablanca, Morocco — available for freelance &amp; full-time</p>
+        <p>{ui.availability}</p>
       </nav>
     </>
   );

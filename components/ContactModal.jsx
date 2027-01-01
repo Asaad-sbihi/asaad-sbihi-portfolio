@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useModal } from "@/context/ModalContext";
-import { COPY_BY_TOPIC, SITE, TOPICS } from "@/lib/content";
+import { useLang } from "@/context/LangContext";
+import { SITE } from "@/lib/content";
 
 // FormSubmit needs no account: the first message triggers a one-time
 // confirmation email to SITE.email — click the link in it and every
@@ -17,6 +18,8 @@ const ENDPOINT =
 const EMPTY = { name: "", email: "", brief: "", _gotcha: "" };
 
 export default function ContactModal() {
+  const { c, ui } = useLang();
+  const { COPY_BY_TOPIC, TOPICS } = c;
   const { isOpen, closeModal, topic, setTopic } = useModal();
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
@@ -87,12 +90,12 @@ export default function ContactModal() {
 
   const validate = () => {
     const next = {};
-    if (!values.name.trim()) next.name = "Add your name so I know who I'm replying to.";
-    if (!values.email.trim()) next.email = "Add an email so I can reply.";
+    if (!values.name.trim()) next.name = ui.errName;
+    if (!values.email.trim()) next.email = ui.errEmail;
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
-      next.email = "That email address looks incomplete.";
+      next.email = ui.errEmailFormat;
     if (values.brief.trim().length < 20)
-      next.brief = "A couple of sentences helps — what are you building?";
+      next.brief = ui.errMessage;
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -110,9 +113,9 @@ export default function ContactModal() {
         body: JSON.stringify({
           name: values.name,
           email: values.email,
-          topic: TOPICS.find((t) => t.id === topic)?.label ?? "Something else",
+          topic: TOPICS.find((t) => t.id === topic)?.label ?? topic,
           message: values.brief,
-          _subject: `${TOPICS.find((t) => t.id === topic)?.label ?? "Message"} from ${values.name}`,
+          _subject: `${TOPICS.find((t) => t.id === topic)?.label ?? "Message"} ${ui.from} ${values.name}`,
           _template: "table",
           _captcha: "false",
         }),
@@ -153,13 +156,13 @@ export default function ContactModal() {
       className={`modal${isOpen ? " is-open" : ""}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Contact Asaad Sbihi"
+      aria-label={ui.formLabel}
       aria-hidden={!isOpen}
     >
       <div className="modal__scrim" onClick={closeModal} />
 
       <div className="modal__panel" ref={panelRef}>
-        <button className="modal__close" onClick={closeModal} aria-label="Close contact form">
+        <button className="modal__close" onClick={closeModal} aria-label={ui.formClose}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
@@ -172,17 +175,17 @@ export default function ContactModal() {
                 <path d="M4 12.5l5 5L20 6.5" />
               </svg>
             </div>
-            <h3>Brief received</h3>
-            <p>Thanks {values.name.split(" ")[0]} — I read every message and usually reply within a day.</p>
-            <button className="btn" onClick={closeModal}>Close</button>
+            <h3>{ui.sentTitle}</h3>
+            <p>{ui.thanks} {values.name.split(" ")[0]} — {ui.sentBody}</p>
+            <button className="btn" onClick={closeModal}>{ui.close}</button>
           </div>
         ) : (
           <>
-            <p className="eyebrow">Get in touch</p>
+            <p className="eyebrow">{ui.formEyebrow}</p>
             <h2>{copy.title}</h2>
             <p className="modal__intro">{copy.intro}</p>
 
-            <div className="topic" role="radiogroup" aria-label="What is this about?">
+            <div className="topic" role="radiogroup" aria-label={ui.formTopic}>
               {TOPICS.map((t) => (
                 <button
                   key={t.id}
@@ -199,22 +202,20 @@ export default function ContactModal() {
 
             {status === "pending" && (
               <div className="modal__status modal__status--info" role="status">
-                Almost there — FormSubmit just emailed a one-time confirmation link
-                to the site owner. Once that link is clicked, send this again and it
-                will arrive. Nothing is lost in the meantime.
+                {ui.pending}
               </div>
             )}
 
             {status === "error" && (
               <div className="modal__status modal__status--err" role="alert">
-                That didn&apos;t send.{" "}
+                {ui.failed}{" "}
                 <a
                   href={`mailto:${SITE.email}?subject=${encodeURIComponent(
-                    `${TOPICS.find((t) => t.id === topic)?.label ?? "Message"} from ${values.name}`
+                    `${TOPICS.find((t) => t.id === topic)?.label ?? "Message"} ${ui.from} ${values.name}`
                   )}&body=${encodeURIComponent(values.brief)}`}
                   style={{ textDecoration: "underline" }}
                 >
-                  Open your email app instead
+                  {ui.openMail}
                 </a>
                 .
               </div>
@@ -234,14 +235,14 @@ export default function ContactModal() {
               />
 
               <div className={`field${errors.name ? " has-error" : ""}`}>
-                <label htmlFor="name">Name</label>
+                <label htmlFor="name">{ui.name}</label>
                 <input
                   id="name"
                   name="name"
                   ref={firstFieldRef}
                   value={values.name}
                   onChange={update("name")}
-                  placeholder="Your name"
+                  placeholder={ui.namePh}
                   autoComplete="name"
                   aria-invalid={!!errors.name}
                 />
@@ -256,7 +257,7 @@ export default function ContactModal() {
                   type="email"
                   value={values.email}
                   onChange={update("email")}
-                  placeholder="you@company.com"
+                  placeholder={ui.emailPh}
                   autoComplete="email"
                   aria-invalid={!!errors.email}
                 />
@@ -264,13 +265,13 @@ export default function ContactModal() {
               </div>
 
               <div className={`field${errors.brief ? " has-error" : ""}`}>
-                <label htmlFor="brief">Brief details</label>
+                <label htmlFor="brief">{ui.message}</label>
                 <textarea
                   id="brief"
                   name="brief"
                   value={values.brief}
                   onChange={update("brief")}
-                  placeholder="What are you building, who is it for, and when do you need it live?"
+                  placeholder={ui.messagePh}
                   aria-invalid={!!errors.brief}
                 />
                 {errors.brief && <span className="field__error">{errors.brief}</span>}
@@ -280,11 +281,11 @@ export default function ContactModal() {
                 {status === "sending" ? (
                   <>
                     <span className="spin" aria-hidden="true" />
-                    Sending
+                    {ui.sending}
                   </>
                 ) : (
                   <>
-                    {topic === "brief" ? "Send brief" : "Send message"}
+                    {ui.sendMessage}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12h14M13 6l6 6-6 6" />
                     </svg>
@@ -293,7 +294,7 @@ export default function ContactModal() {
               </button>
             </form>
 
-            <p className="modal__note">Or email {SITE.email}</p>
+            <p className="modal__note">{ui.orEmail} {SITE.email}</p>
           </>
         )}
       </div>

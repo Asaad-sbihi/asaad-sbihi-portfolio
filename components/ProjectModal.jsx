@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/context/LangContext";
 
 /**
  * Centered case-study modal for a project card.
@@ -19,6 +20,7 @@ import { useEffect, useRef, useState } from "react";
  * Both are optional and render in that order.
  */
 export default function ProjectModal({ project, onClose }) {
+  const { ui } = useLang();
   const isOpen = !!project;
 
   // Keep the last project rendered through the close transition.
@@ -115,19 +117,19 @@ export default function ProjectModal({ project, onClose }) {
       className={`pmodal${isOpen ? " is-open" : ""}`}
       role="dialog"
       aria-modal="true"
-      aria-label={study ? study.title : "Project details"}
+      aria-label={study ? study.title : ui.projectDetails}
       aria-hidden={!isOpen}
     >
       <div className="pmodal__scrim" onClick={onClose} />
 
       <div className="pmodal__panel" ref={panelRef}>
         <div className="pmodal__header">
-          <p className="eyebrow">Case study</p>
+          <p className="eyebrow">{ui.caseStudy}</p>
           <button
             className="pmodal__close"
             onClick={onClose}
             ref={closeRef}
-            aria-label="Close project details"
+            aria-label={ui.closeProject}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <path d="M6 6l12 12M18 6L6 18" />
@@ -148,7 +150,7 @@ export default function ProjectModal({ project, onClose }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Visit live site
+                  {ui.visitSite}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M7 17L17 7M8 7h9v9" />
                   </svg>
@@ -178,7 +180,7 @@ export default function ProjectModal({ project, onClose }) {
                     />
                   ) : (
                     <div className="pmodal__video-ph">
-                      <span>{study.video.label || "Video showcase"}</span>
+                      <span>{study.video.label || ui.video}</span>
                     </div>
                   )}
                 </div>
@@ -189,7 +191,7 @@ export default function ProjectModal({ project, onClose }) {
 
             {study.tools?.length > 0 && (
               <section className="pmodal__sec">
-                <h3 className="pmodal__h3">Tools Used</h3>
+                <h3 className="pmodal__h3">{ui.toolsUsed}</h3>
                 <ul className="pmodal__tools">
                   {study.tools.map((t) => (
                     <li key={t}>{t}</li>
@@ -200,13 +202,13 @@ export default function ProjectModal({ project, onClose }) {
 
             {study.compare && (
               <section className="pmodal__cmp">
-                <h3 className="pmodal__h3">Avant vs Après — Charte Graphique</h3>
+                <h3 className="pmodal__h3">{ui.compareTitle}</h3>
 
-                <div className="pmodal__toggle" role="group" aria-label="Compare brand identity">
+                <div className="pmodal__toggle" role="group" aria-label={ui.compareGroup}>
                   {[
-                    ["both", "Côte à côte"],
-                    ["before", "Avant"],
-                    ["after", "Après"],
+                    ["both", ui.compareBoth],
+                    ["before", ui.compareBefore],
+                    ["after", ui.compareAfter],
                   ].map(([value, label]) => (
                     <button
                       key={value}
